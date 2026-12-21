@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Karacsony</title>
+</head>
+<body>
+    <svg width="0" height="0" class="ikonok" aria-hidden="true">
+        <defs>
+            <path id="ag" d="M12 12V1m-3 3 3 3 2.5L15">
+
+                <symbol id="hopehely" viewBox="0 0 24 24">
+                    <use href="#ag"/>
+                    <use href="#ag" transform="rotate(60 12 12)"/>
+                    <use href="#ag" transform="rotate(120 12 12)"/>
+                    <use href="#ag" transform="rotate(180 12 12)"/>
+                    <use href="#ag" transform="rotate(240 12 12)"/>
+                    <use href="#ag" transform="rotate(300 12 12)"/>
+                </symbol>
+
+                <symbol id="csillag" viewBox="0 0 32 40">
+                    <path fill="currentColor"
+                            stroke="none"
+                            d="M16 0C18 17 20 18 32 20Q18 22 16 40Q14 22 0 20C12 18 14 17 16 0"/>
+                    </path>
+                </symbol>
+            </path>
+        </defs>
+    </svg>
+
+    <main>
+
+        <div class="taj" aria-hidden="true">
+            <div class="fenyek"></div>
+        </div>
+
+        <canvas id="hoeses" aria-hidden="true"></canvas>
+
+        <header>
+
+            <div class="logo">
+                <svg aria-hidden="true">
+                    <use href="#hopehely"/>
+                </svg>
+                
+            </div>
+
+            <div class="kapcsolok">
+
+                <button type="button"
+                        id="zene"
+                        aria-label="Karácsonyi zene"
+                        aria-pressed="false"
+                        title="Zene bekapcsolása">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 17V5l11-2v12M9 9l11-2"/>
+                        <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
+                        <ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+                        <path class="athuzas" d="M2 2l20 20"/>
+                    </svg>
+                </button>
+
+                <button type="button"
+                        id="ho"
+                        aria-label="Hóesés"
+                        aria-pressed="true"
+                        title="Hóesés kikapcsolása">
+                    
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#hopehely"/>
+                        <path class="athuzas" d="M2 2l20 20"/>
+                    </svg>
+
+                    </button>
+
+            </div>
+        </header>
+
+        <section class="koszontes">
+
+            <div class="disz" aria-hidden="true">
+                <svg>
+                    <use href="#csillag"/>
+                </svg>
+            </div>
+
+            <h1>
+                Boldog
+                <em>karácsonyt!</em>
+            </h1>
+
+            <p>Egy meglepetés vár rád.</p>
+
+            <button type="button" id="ajandek" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <rect x="2" y="8" width="20"
+                            height="4" rx="1"/>
+
+                    <path d="M4 12v9h16v-9M12 8v13M12 8c0-4-2-6-4-6a3 3 0 0 0 0 6h8a3 3 0 0 0 0-6c-2 0-4 2-4 6Z"/>
+                </svg>
+                
+                Nyomj meg!
+
+            </button>
+
+        </section>
+
+        <dialog id="level" aria-labelledby="megszolitas">
+
+            <button type="button"
+                    id="bezar"
+                    aria-label="Levél bezárása"
+                    autofocus>
+                
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18"/>
+                    </svg>
+                </button>
+
+                <h2 id="megszolitas">Neked, szeretettel</h2>
+
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quam odit sit qui possimus eos nulla aperiam, rerum nostrum, doloribus perferendis quas. Soluta explicabo autem ipsa nemo voluptatem assumenda minima fugiat?
+                </p>
+
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur minima facilis fugiat laborum culpa blanditiis, placeat veritatis! Nam commodi, nostrum quam vel enim, consectetur odit inventore possimus, ab laboriosam fugit.
+                </p>
+
+                <p class="alairas">
+                    Boldog Karácsonyt <span>❤️</span>
+                </p>
+
+        </dialog>
+    </main>
+
+
+
+
+    <script src="karacsony.js"></script>
+</body>
+</html> 

@@ -116,115 +116,106 @@ let pelyehek = [];
 let szelesseg;
 let magassag;
 let kepkocka;
-let elozoIdo;
+let elozoIdo = 0;
+let havazik = true;
 
-let havazik = !kevesMozgas.matches;
 
-function meretezes(){
+function meretezes() {
 
-    const arany = Math.min(window.devicePixelRatio || 1, 2);
+    szelesseg = window.innerWidth;
+    magassag = window.innerHeight;
 
-    szelesseg = vaszon.clientWidth;
-    magassag = vaszon.clientHeight;
+    vaszon.width = szelesseg;
+    vaszon.height = magassag;
 
-    vaszon.width = szelesseg * arany;
-    vaszon.height = magassag * arany;
+    pelyhek = [];
 
-    ecset.scale(arany, arany);
+    for (let i = 0; i < 150; i++) {
 
-    const darab = Math.min(
-        210, Math.round(szelesseg * magassag / 6400) + 32
-    );
+        pelyhek.push({
+            x: Math.random() * szelesseg,
+            y: Math.random() * magassag,
+            sugar: Math.random() * 3 + 1,
+            sebesseg: Math.random() * 2 + 0.5,
+            fazis: Math.random() * Math.PI * 2
+        });
 
-    pelyehek = Array.from({length: darab}, () => ({
+    }
+}
 
-        x: Math.random() * szelesseg,
+ function hoAnimacio(ido) {
 
-        y: Math.random() * magassag,
+    if (!havazik) {
+        return;
+    }
 
-        sugar: 0.5 + Math.random() ** 2 * 2.2,
-
-        fazis: Math.random() * Math.PI * 2
-    }));
-
-    function hoeses(ido){
-        (ido - elozoIdo) / 1000,
-        0.05
-    };
-
+    const eltelt = Math.min((ido - elozoIdo) / 1000, 0.05);
     elozoIdo = ido;
 
-    ecset.clearRect(
-        0, 0, szelesseg, magassag
-    );
+    ecset.clearRect(0, 0, szelesseg, magassag);
 
     ecset.fillStyle = "white";
 
-    for(const p of pelyehek){
+    for (let p of pelyhek) {
 
-        p.y += (13 + p.sugar * 12) * eltelt;
+        p.y += p.sebesseg * 40 * eltelt;
 
-        p.x += Math.sin(
-            ido / 1500 + p.fazis
-        ) * 11 * eltelt;
+        p.x += Math.sin(ido / 1000 + p.fazis) * 15 * eltelt;
 
-        if(p.y > magassag + 4){
-
-            p.y = -4;
-
+        if (p.y > magassag) {
+            p.y = -5;
             p.x = Math.random() * szelesseg;
         }
 
-        ecset.globalAlpha = 0.5 + 0.28 *
-            Math.sin(ido / 900 + p.fazis);
+        ecset.globalAlpha = 0.7;
 
-            ecset.beginPath();
+        ecset.beginPath();
 
-            ecset.arc(
-                p.x,
-                p.y,
-                p.sugar,
-                0,
-                Math.PI * 2
-            );
+        ecset.arc(
+            p.x,
+            p.y,
+            p.sugar,
+            0,
+            Math.PI * 2
+        );
 
-            ecset.fill();
+        ecset.fill();
     }
 
-    kepkocka = requestAnimationFrame(hoeses);
+    kepkocka = requestAnimationFrame(hoAnimacio);
 }
 
-function hoKapcsolo(){
+function hoKapcsolo() {
 
     hoGomb.setAttribute("aria-pressed", havazik);
 
-    hoGomb.title = havazik
-        ? "Hóesés kikapcsolása"
-        : "Hóesés bekapcsolása";
+    cancelAnimationFrame(kepkocka);
 
-        cancelAnimationFrame(kepkocka);
+    if (havazik) {
 
-        ecset.clearRect(
-            0,
-            0,
-            szelesseg,
-            magassag
-        );
+        hoGomb.title = "Hóesés kikapcsolása";
 
-        if(havazik){
+        elozoIdo = performance.now();
 
-            elozoIdo = performance.now();
+        kepkocka = requestAnimationFrame(hoAnimacio);
 
-            kepkocka = requestAnimationFrame(hoeses);
-        }
+    } else {
+
+        hoGomb.title = "Hóesés bekapcsolása";
+
+        ecset.clearRect(0, 0, szelesseg, magassag);
+
+    }
 }
 
-hoGomb.onclick = () => {
+
+hoGomb.addEventListener("click", () => {
 
     havazik = !havazik;
-
     hoKapcsolo();
-};
+
+});
+
 
 window.addEventListener("resize", meretezes);
 

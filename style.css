@@ -207,6 +207,10 @@ header{
     stroke-width: 1.35;
 }
 
+p{
+    user-select: none;
+}
+
 .kapcsolok button{
     background: #07194999;
 
@@ -277,14 +281,14 @@ header{
 
 h1{
     font: min(8.5vw, 14vh)/1.04 Playfair, Georgia, serif;
-
+    user-select: none;
     letter-spacing: -0.045rem;
     margin: 1.6vh 0 0;
 }
 
 h1 em{
     display: block;
-
+    user-select: none;
     font-size: 1.04em;
     color: var(--arany);
 
@@ -444,6 +448,7 @@ h2{
 
 h1{
     font-size: 8.9vw;
+    user-select: none;
 }
 
 @media (max-aspect-ratio: 1/1){
@@ -496,7 +501,7 @@ h1{
 
     h1{
         font-size: clamp(3.1rem, min(15.7vw, 7.9dvh), 6.6rem);
-
+        user-select: none;
         margin-top: 1vh;
     }
 
@@ -538,7 +543,9 @@ h1{
     }
 
     h1{
-        font-size: min(8.5vw, 13vh)
+        font-size: min(8.5vw, 13vh);
+        user-select: none;
+        
     }
 
     header{

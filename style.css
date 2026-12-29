@@ -575,3 +575,264 @@ h1{
         opacity: 1;
     }
 }
+
+[hidden]{
+    display: none !important;
+}
+
+dialog{
+    overscroll-behavior: contain;
+}
+
+dialog h2{
+    outline: none;
+}
+
+#privatSzoveg,
+#csaladiSzoveg{
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.boritek{
+    margin-top: 1.5rem;
+    padding-top: 1.4rem;
+
+    border-top: 1px solid #d5a75077;
+}
+
+.pecset{
+    background: linear-gradient(160deg, #c71e3d, #9d1430);
+
+    color: white;
+
+    font-weight: 700;
+
+    gap: 0.55rem;
+
+    padding: 0.8rem 1.6rem;
+
+    min-height: 48px;
+
+    border: 1px solid #a12034;
+
+    box-shadow: 0 5px 15px #8d143422;
+
+    transition: all 0.3s ease;
+}
+
+.pecset:hover{
+    transform: translateY(-2px);
+
+    box-shadow:  0 5px 25px #c71e3d66;
+}
+
+.pecset:active{
+    transform: scale(0.95);
+}
+
+.pecset:disableda{
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.pecset svg{
+    width: 1.16rem;
+    height: 1.16rem;
+}
+
+#vissza{
+    margin-top: 1.2rem;
+
+    color: #743126;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0.7rem;
+
+    text-decoration: underline;
+
+    text-underline-offset: 0.23em;
+}
+
+#vissza:hover{
+    color: #c71e3d;
+}
+
+#feloldas{
+    max-width: 20rem;
+
+    margin: auto;
+}
+
+#feloldas label{
+    display: block;
+
+    text-align: left;
+}
+
+.mezo{
+    display: flex;
+
+    align-items: center;
+
+    border-radius: 0.75rem;
+
+    background: white;
+
+    border: 1px solid #b09566;
+
+    margin: 0.55rem 0;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+.mezo:focus-within{
+    outline: 2px solid #8e572a;
+
+    outline-offset: 2px;
+
+    box-shadow: 0 0 15px #d5a75055;
+}
+
+#jelszo{
+    color: #172545;
+
+    min-width: 0;
+
+    flex: 1;
+
+    font: inherit;
+
+    border: none;
+
+    outline: none;
+
+    padding: 0.9rem 0 0.9rem 0.9rem;
+}
+
+#mutat{
+    width: 3rem;
+
+    height: 3rem;
+
+    border: none;
+
+    background: transparent;
+}
+
+#mutat:hover{
+    background: #faebdc;
+}
+
+#mutat[aria-pressed=true]{
+    color: #b4132e;
+
+    background: #faebdc;
+}
+
+#mutat:focus-visible{
+    outline: 2px solid #8e572a;
+
+    outline-offset: -4px;
+}
+
+#hiba{
+    font-size: 0.95rem;
+
+    min-height: 1.6rem;
+
+    color: #a20e29;
+
+    margin-bottom: 0.45rem;
+}
+
+#csalad,
+#zar,
+#sari{
+    animation: megjelenes 0.5s ease;
+}
+
+@keyframes megjelenes {
+    from{
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#szerelmem{
+    color: #b4132e;
+}
+
+#szerelem .alairas span{
+    display: inline-block;
+
+    animation: szivdobogas 1.5s infinite;
+}
+
+@keyframes szivdobogas {
+    0%{
+        transform: scale(1);
+    }
+
+    25%{
+        transform: scale(1.3);
+    }
+
+    50%{
+        transform: scale(1);
+    }
+
+    75%{
+        transform: scale(1.15);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+@media (max-width:500px), (max-height:720px) {
+    dialog{
+        padding: 2rem 1.7rem 2.2rem;
+
+        max-height: 94dvh;
+    }
+
+    dialog p{
+        font-size: 1rem;
+
+        line-height: 1.48;
+    }
+
+    dialog h2{
+        margin: 0.75rem 0 1rem;
+    }
+
+    .alairas{
+        margin-top: 1rem;
+    }
+
+    .boritek{
+        margin-top: 1rem;
+
+        padding-top: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #csalad,
+    #zar,
+    #sari,
+    #sari .alairas span{
+        animation: none;
+    }
+}

@@ -121,19 +121,84 @@
                     </svg>
                 </button>
 
-                <h2 id="megszolitas">Neked, szeretettel</h2>
+                <section id="csalad">
+
+                <h2 id="megszolitas">Kedves Család!</h2>
 
                 <p>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Maxime repudiandae voluptates suscipit odit ratione esse inventore recusandae cum consequuntur assumenda, pariatur totam, similique facere? Iste rerum rem officia similique ipsam.
-                </p>
+                   Azt kívánom nektek, hogy idén karácsonykor a vacsora után még sokáig senkinek se legyen kedve felállni az asztaltól. Legyen idő még egy történetre, egy közös nevetésre és egy utolsó szelet bejglire.
 
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur minima facilis fugiat laborum culpa blanditiis, placeat veritatis! Nam commodi, nostrum quam vel enim, consectetur odit inventore possimus, ab laboriosam fugit.
-                </p>
+                    Békés, boldog karácsonyt kívánok az egész családnak!</p>
 
                 <p class="alairas">
-                    Boldog Karácsonyt <span>❤️</span>
+                    Szeretettel, Márk
                 </p>
+                
+
+                <div class="boritek">
+                    <button type="button" class="pecset" id="csakNeked">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="10"
+                                    width="14" height="11" rx="2"/>
+
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3M13 14v3"/>
+
+                        </svg>
+
+                        Csak neked
+
+                    </button>
+                </div>
+
+
+                
+                </section>
+                
+
+                <section id="zar" hidden>
+
+                    <h2 id="titkosCim">Csak Neked</h2>
+
+                    <form id="feloldas" autocomplete="off">
+                        <label for="jelszo">
+                            A levélhez kapott jelszó
+                        </label>
+
+                        <div class="mezo">
+                            <input type="password" id="jelszo" placeholder="Írd be a jelszót..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hiba" required>
+
+                            <button type="button" id="mutat" aria-label="Jelszó megjelenítése" aria-pressed="false">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="hiba" role="alert"></div>
+
+                        <button type="submit" class="pecset" id="nyitas">
+                            Levél megnyitása
+                        </button>
+
+                    </form>
+                    
+                </section>
+
+                <section id="sari">
+
+                    <h2 id="szerelmem" tabindex="-1">
+                        Drága Sári!
+                    </h2>
+
+                    <p id="privatSzoveg"></p>
+
+                    <p class="alairas">Szeretlek, Márk <span>❤️</span></p>
+                </section>
+
+                <button type="button" id="vissza"></button>
 
         </dialog>
     </main>
@@ -142,5 +207,7 @@
 
 
     <script src="karacsony.js"></script>
+    <script src="titok.js"></script>
+    <script src="levelek.js"></script>
 </body>
 </html> 
